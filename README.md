@@ -13,7 +13,7 @@ Laboratorio local que incorpora un SIEM (Wazuh) a un dominio de Active Directory
 |---|---|---|---|---|
 | 1 | Máquina virtual del servidor, con red interna y reloj sincronizado | Preparación de un entorno de monitoreo | ✅ | [Fase 1](docs/01-maquina-virtual.md) |
 | 2 | Instalación de Wazuh (todo en uno) y diagnóstico de un fallo de disco | Despliegue de un SIEM y resolución de problemas | ✅ | [Fase 2](docs/02-instalacion-wazuh.md) |
-| 3 | Panel de Wazuh y agentes en DC01 y PC01 | Recolección de registros de endpoints | ⏳ | |
+| 3 | Panel de Wazuh y agentes en DC01 y PC01 | Recolección de registros de endpoints | ✅ | [Fase 3](docs/03-agentes.md) |
 | 4 | Provocar eventos de identidad y revisarlos en el panel | Uso básico de un SIEM y triage de alertas | ⏳ | |
 | 5 | Un informe de incidente por evento, con técnica de ATT&CK | Documentación de incidentes | ⏳ | [`incidentes/`](incidentes/) |
 
@@ -42,8 +42,8 @@ flowchart LR
     D["DC01 · Windows Server<br/>192.168.10.10"]
     P["PC01 · Windows 11<br/>192.168.10.20"]
   end
-  D -->|"agente (fase 3)"| W
-  P -->|"agente (fase 3)"| W
+  D -->|"agente"| W
+  P -->|"agente"| W
   W -->|"NAT"| Internet
 ```
 
@@ -71,7 +71,7 @@ flowchart LR
 ## Guía paso a paso
 1. [Máquina virtual WAZUH01](docs/01-maquina-virtual.md)
 2. [Instalación de Wazuh](docs/02-instalacion-wazuh.md)
-3. Panel y agentes en DC01 y PC01 *(pendiente)*
+3. [Agentes en DC01 y PC01](docs/03-agentes.md)
 4. Detección de eventos de identidad *(pendiente)*
 5. Informes de incidente *(pendiente)*
 
