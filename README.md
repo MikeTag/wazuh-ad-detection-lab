@@ -14,8 +14,8 @@ Laboratorio local que incorpora un SIEM (Wazuh) a un dominio de Active Directory
 | 1 | Máquina virtual del servidor, con red interna y reloj sincronizado | Preparación de un entorno de monitoreo | ✅ | [Fase 1](docs/01-maquina-virtual.md) |
 | 2 | Instalación de Wazuh (todo en uno) y diagnóstico de un fallo de disco | Despliegue de un SIEM y resolución de problemas | ✅ | [Fase 2](docs/02-instalacion-wazuh.md) |
 | 3 | Panel de Wazuh y agentes en DC01 y PC01 | Recolección de registros de endpoints | ✅ | [Fase 3](docs/03-agentes.md) |
-| 4 | Provocar eventos de identidad y revisarlos en el panel | Uso básico de un SIEM y triage de alertas | ⏳ | |
-| 5 | Un informe de incidente por evento, con técnica de ATT&CK | Documentación de incidentes | ⏳ | [`incidentes/`](incidentes/) |
+| 4 | Provocar eventos de identidad y revisarlos en el panel | Uso básico de un SIEM y triage de alertas | 🔄 1 de 4 | [Fase 4](docs/04-deteccion-eventos.md) |
+| 5 | Un informe de incidente por evento, con técnica de ATT&CK | Documentación de incidentes | 🔄 1 de 4 | [`incidentes/`](incidentes/) |
 
 ## Índice
 - [Resumen del laboratorio](#resumen-del-laboratorio)
@@ -56,12 +56,12 @@ flowchart LR
 | Red interna | `labnet` (192.168.10.0/24) |
 
 ## Eventos que se van a detectar
-| # | Evento | Qué hago en el laboratorio |
-|---|---|---|
-| 1 | Fallos de inicio de sesión y bloqueo de cuenta | Escribir mal la contraseña de un usuario de prueba hasta que la política de bloqueo lo bloquee |
-| 2 | Alta de una cuenta nueva | Crear un usuario en Active Directory |
-| 3 | Usuario agregado a un grupo privilegiado | Agregar un usuario de prueba a un grupo de administración y revertirlo |
-| 4 | Cambios en una carpeta sensible (opcional) | Modificar archivos de la carpeta `RRHH` con monitoreo de integridad de archivos |
+| # | Evento | Qué hago en el laboratorio | Informe |
+|---|---|---|---|
+| 1 | Fallos de inicio de sesión y bloqueo de cuenta | Escribir mal la contraseña de un usuario de prueba hasta que la política de bloqueo lo bloquee | ✅ [INC-01](incidentes/INC-01-fallos-de-inicio-de-sesion-y-bloqueo.md) |
+| 2 | Alta de una cuenta nueva | Crear un usuario en Active Directory | ⏳ |
+| 3 | Usuario agregado a un grupo privilegiado | Agregar un usuario de prueba a un grupo de administración y revertirlo | ⏳ |
+| 4 | Cambios en una carpeta sensible (opcional) | Modificar archivos de la carpeta `RRHH` con monitoreo de integridad de archivos | ⏳ |
 
 ## Requisitos
 - Laboratorio de Active Directory funcionando (DC01 y PC01).
@@ -72,11 +72,15 @@ flowchart LR
 1. [Máquina virtual WAZUH01](docs/01-maquina-virtual.md)
 2. [Instalación de Wazuh](docs/02-instalacion-wazuh.md)
 3. [Agentes en DC01 y PC01](docs/03-agentes.md)
-4. Detección de eventos de identidad *(pendiente)*
+4. [Detección de eventos de identidad](docs/04-deteccion-eventos.md)
 5. Informes de incidente *(pendiente)*
 
 ## Resultados
-Los informes de incidente se guardan en [`incidentes/`](incidentes/). *(Se completa en las fases 4 y 5.)*
+Los informes de incidente se guardan en [`incidentes/`](incidentes/):
+
+- [INC-01 · Fallos de inicio de sesión y bloqueo de cuenta](incidentes/INC-01-fallos-de-inicio-de-sesion-y-bloqueo.md)
+
+*(Se completa con los eventos 2 a 4.)*
 
 ## Lo que aprendí
 *(Se completa al terminar el laboratorio, con mis propias palabras.)*

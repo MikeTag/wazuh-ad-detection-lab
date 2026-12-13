@@ -1,0 +1,30 @@
+# 04 · Detección de eventos de identidad
+
+## Objetivo
+Provocar a propósito acciones sobre las identidades del dominio, comprobar qué alertas genera Wazuh y documentar cada una como un informe de incidente.
+
+## Método
+1. **Línea base:** ver cómo es un equipo sin incidentes antes de provocar nada.
+2. **Provocar el evento**, anotando la hora.
+3. **Buscar el evento** en *Threat Hunting → Events*, con una consulta acotada a la hora y al equipo.
+4. **Abrir el detalle** del evento para leer sus campos.
+5. **Responder** (si corresponde) y **documentar** en `incidentes/`.
+
+## Eventos
+| # | Evento | Estado | Informe |
+|---|---|---|---|
+| 1 | Fallos de inicio de sesión y bloqueo de cuenta | ✅ | [INC-01](../incidentes/INC-01-fallos-de-inicio-de-sesion-y-bloqueo.md) |
+| 2 | Alta de una cuenta nueva | ⏳ | |
+| 3 | Usuario agregado a un grupo privilegiado | ⏳ | |
+| 4 | Cambios en una carpeta sensible (opcional) | ⏳ | |
+
+## Consultas usadas en Wazuh
+| Para ver | Consulta |
+|---|---|
+| Fallos de inicio de sesión en PC01 | `agent.name:PC01 AND data.win.system.eventID:4625` |
+| Bloqueo de cuenta en DC01 | `agent.name:DC01 AND data.win.system.eventID:(4740 OR 4771 OR 4776)` |
+
+## Qué aprendí del primer evento
+- Un solo hecho deja huellas en **dos equipos**: los fallos en el que se teclea la clave y el bloqueo en el controlador de dominio.
+- El detalle del evento (tipo de inicio de sesión, estado, origen) permite distinguir un olvido de un intento sospechoso.
+- Wazuh etiqueta las reglas con técnicas de ATT&CK, pero esa etiqueta hay que revisarla: no siempre describe mejor lo que se ve.
