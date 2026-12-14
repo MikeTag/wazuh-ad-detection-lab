@@ -14,9 +14,9 @@ Laboratorio local que incorpora un SIEM (Wazuh) a un dominio de Active Directory
 | 1 | Máquina virtual del servidor, con red interna y reloj sincronizado | Preparación de un entorno de monitoreo | ✅ | [Fase 1](docs/01-maquina-virtual.md) |
 | 2 | Instalación de Wazuh (todo en uno) y diagnóstico de un fallo de disco | Despliegue de un SIEM y resolución de problemas | ✅ | [Fase 2](docs/02-instalacion-wazuh.md) |
 | 3 | Panel de Wazuh y agentes en DC01 y PC01 | Recolección de registros de endpoints | ✅ | [Fase 3](docs/03-agentes.md) |
-| 4 | Provocar eventos de identidad y revisarlos en el panel | Uso básico de un SIEM y triage de alertas | 🔄 3 de 4 | [Fase 4](docs/04-deteccion-eventos.md) |
-| 5 | Un informe de incidente por evento, con técnica de ATT&CK | Documentación de incidentes | 🔄 3 de 4 | [`incidentes/`](incidentes/) |
-| 6 | Regla personalizada de Wazuh para cambios en `Admins. del dominio` | Ingeniería de detección básica | ✅ | [Fase 6](docs/06-regla-personalizada.md) |
+| 4 | Provocar eventos de identidad y revisarlos en el panel | Uso básico de un SIEM y triage de alertas | ✅ | [Fase 4](docs/04-deteccion-eventos.md) |
+| 5 | Un informe de incidente por evento, con técnica de ATT&CK | Documentación de incidentes | ✅ | [`incidentes/`](incidentes/) |
+| 6 | Una regla personalizada de Wazuh: sube la severidad de los cambios en `Admins. del dominio` hechos con la cuenta integrada | Ingeniería de detección básica | ✅ | [Fase 6](docs/06-regla-personalizada.md) |
 
 ## Índice
 - [Resumen del laboratorio](#resumen-del-laboratorio)
@@ -62,7 +62,7 @@ flowchart LR
 | 1 | Fallos de inicio de sesión y bloqueo de cuenta | Escribir mal la contraseña de un usuario de prueba hasta que la política de bloqueo lo bloquee | ✅ [INC-01](incidentes/INC-01-fallos-de-inicio-de-sesion-y-bloqueo.md) |
 | 2 | Alta de una cuenta nueva | Crear un usuario en Active Directory | ✅ [INC-02](incidentes/INC-02-alta-de-cuenta-nueva.md) |
 | 3 | Usuario agregado a un grupo privilegiado | Agregar un usuario de prueba a un grupo de administración y revertirlo | ✅ [INC-03](incidentes/INC-03-usuario-agregado-a-grupo-privilegiado.md) |
-| 4 | Cambios en una carpeta sensible (opcional) | Modificar archivos de la carpeta `RRHH` con monitoreo de integridad de archivos | ⏳ |
+| 4 | Cambios en una carpeta sensible | Modificar archivos de la carpeta `RRHH` con monitoreo de integridad de archivos | ✅ [INC-04](incidentes/INC-04-cambios-en-carpeta-rrhh.md) |
 
 ## Requisitos
 - Laboratorio de Active Directory funcionando (DC01 y PC01).
@@ -83,10 +83,10 @@ Los informes de incidente se guardan en [`incidentes/`](incidentes/):
 - [INC-01 · Fallos de inicio de sesión y bloqueo de cuenta](incidentes/INC-01-fallos-de-inicio-de-sesion-y-bloqueo.md)
 - [INC-02 · Alta de una cuenta nueva en el dominio](incidentes/INC-02-alta-de-cuenta-nueva.md)
 - [INC-03 · Usuario agregado a un grupo privilegiado](incidentes/INC-03-usuario-agregado-a-grupo-privilegiado.md)
+- [INC-04 · Cambios en la carpeta sensible RRHH](incidentes/INC-04-cambios-en-carpeta-rrhh.md)
 
 - [Regla personalizada 100100](docs/06-regla-personalizada.md): sube a nivel 14 los cambios en `Admins. del dominio` hechos con la cuenta integrada.
 
-*(Se completa con el evento 4.)*
 
 ## Lo que aprendí
 *(Se completa al terminar el laboratorio, con mis propias palabras.)*
@@ -95,11 +95,14 @@ Los informes de incidente se guardan en [`incidentes/`](incidentes/):
 - Es un laboratorio con usuarios y datos ficticios, no un entorno de producción.
 - Los eventos se provocan a mano, no se simulan ataques reales.
 - Usa un solo servidor Wazuh con todos los componentes, sin alta disponibilidad.
+- Solo hay **una** regla personalizada, para un único evento. Las demás alertas usan las reglas que trae Wazuh.
+- El monitoreo de la carpeta `RRHH` no registra quién hace cada cambio.
 
 ## Próximos pasos
+- Ampliar las reglas personalizadas a los demás eventos (altas de cuentas, bloqueos y cambios en `RRHH`).
 - Escribir una regla de correlación: cuenta creada y agregada a un grupo privilegiado en poco tiempo.
-- Ampliar el monitoreo de integridad de archivos a más carpetas.
-- Repetir el ejercicio con nuevos escenarios de identidad.
+- Activar `whodata` en el monitoreo de `RRHH` para saber quién hizo cada cambio.
+- Probar el monitoreo de integridad en otras carpetas del dominio.
 
 ## Nota sobre el uso de IA
 Usé IA como apoyo para aprender, resolver dudas y documentar. Ejecuté y verifiqué cada paso en mi propio laboratorio.

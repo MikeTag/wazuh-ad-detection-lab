@@ -62,7 +62,7 @@ Las dos alertas tienen como cuenta que actúa a `Administrador` y como grupo afe
 ## Mapeo a MITRE ATT&CK
 | Origen | Táctica | Técnica |
 |---|---|---|
-| Etiqueta de Wazuh (consultada en el panel) | Defense Evasion y Privilege Escalation | **T1484** · Domain or Tenant Policy Modification |
+| Etiqueta de Wazuh (consultada en el panel) | Privilege Escalation (y evasión de defensas, según la versión de ATT&CK) | **T1484** · Domain or Tenant Policy Modification |
 | Criterio del analista | Persistence y Privilege Escalation | **T1098** · Account Manipulation |
 | En cadena con el [INC-02](INC-02-alta-de-cuenta-nueva.md) | Persistence | **T1136.002** · Create Account: Domain Account |
 
