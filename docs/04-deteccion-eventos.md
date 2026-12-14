@@ -14,7 +14,7 @@ Provocar a propósito acciones sobre las identidades del dominio, comprobar qué
 | # | Evento | Estado | Informe |
 |---|---|---|---|
 | 1 | Fallos de inicio de sesión y bloqueo de cuenta | ✅ | [INC-01](../incidentes/INC-01-fallos-de-inicio-de-sesion-y-bloqueo.md) |
-| 2 | Alta de una cuenta nueva | ⏳ | |
+| 2 | Alta de una cuenta nueva | ✅ | [INC-02](../incidentes/INC-02-alta-de-cuenta-nueva.md) |
 | 3 | Usuario agregado a un grupo privilegiado | ⏳ | |
 | 4 | Cambios en una carpeta sensible (opcional) | ⏳ | |
 
@@ -23,8 +23,11 @@ Provocar a propósito acciones sobre las identidades del dominio, comprobar qué
 |---|---|
 | Fallos de inicio de sesión en PC01 | `agent.name:PC01 AND data.win.system.eventID:4625` |
 | Bloqueo de cuenta en DC01 | `agent.name:DC01 AND data.win.system.eventID:(4740 OR 4771 OR 4776)` |
+| Alta de cuenta en DC01 | `agent.name:DC01 AND data.win.system.eventID:(4720 OR 4722 OR 4724 OR 4738)` |
 
 ## Qué aprendí del primer evento
 - Un solo hecho deja huellas en **dos equipos**: los fallos en el que se teclea la clave y el bloqueo en el controlador de dominio.
 - El detalle del evento (tipo de inicio de sesión, estado, origen) permite distinguir un olvido de un intento sospechoso.
+- Una sola acción puede generar **varios eventos**: crear una cuenta produjo cuatro alertas en el mismo segundo (creación, habilitación y dos cambios de atributos).
+- Añadir columnas (regla, nivel, evento, cuenta que actúa y cuenta afectada) permite leer el incidente en una sola vista, sin abrir cada evento.
 - Wazuh etiqueta las reglas con técnicas de ATT&CK, pero esa etiqueta hay que revisarla: no siempre describe mejor lo que se ve.
