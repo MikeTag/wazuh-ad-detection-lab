@@ -6,7 +6,7 @@ Laboratorio local que incorpora un SIEM (Wazuh) a un dominio de Active Directory
 ![Ubuntu Server](https://img.shields.io/badge/Ubuntu%20Server-26.04-E95420?style=flat)
 ![Active Directory](https://img.shields.io/badge/Active%20Directory-Windows%20Server-0078D4?style=flat)
 ![VirtualBox](https://img.shields.io/badge/VirtualBox-laboratorio%20local-183A61?style=flat)
-![Estado](https://img.shields.io/badge/estado-en%20construcci%C3%B3n-F59E0B?style=flat)
+![Estado](https://img.shields.io/badge/estado-completado-2EA043?style=flat)
 
 ## Resumen del laboratorio
 | Fase | Qué hago | Qué demuestra | Estado | Detalle |
@@ -89,7 +89,10 @@ Los informes de incidente se guardan en [`incidentes/`](incidentes/):
 
 
 ## Lo que aprendí
-*(Se completa al terminar el laboratorio, con mis propias palabras.)*
+- Aprendí a instalar Ubuntu Server y Wazuh.
+- Aprendí a abrir el panel de Wazuh y a crear agentes en los equipos del dominio.
+- Aprendí a revisar los diferentes registros en el panel.
+- Aprendí a crear una regla personalizada que muestra un evento con su nuevo ID, su nivel y otros datos que ayudan a entender mejor la situación.
 
 ## Limitaciones
 - Es un laboratorio con usuarios y datos ficticios, no un entorno de producción.
