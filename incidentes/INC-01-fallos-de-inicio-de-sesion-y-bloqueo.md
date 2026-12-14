@@ -78,7 +78,12 @@ agent.name:DC01 AND data.win.system.eventID:(4740 OR 4771 OR 4776)
 - **Severidad:** Wazuh asigna nivel 5 a cada fallo y nivel 9 al bloqueo. En este laboratorio se valora como baja. En producción subiría si el origen fuera remoto, si hubiera varias cuentas afectadas o si apareciera un acceso correcto posterior.
 
 ## Mapeo a MITRE ATT&CK
-Según el propio evento, Wazuh etiqueta la regla `60122` con **T1531 (Account Access Removal)**, táctica *Impact*. La conducta simulada, probar contraseñas repetidamente, se describe mejor con **T1110 (Brute Force)**; conviene verificar la técnica exacta en attack.mitre.org antes de citarla.
+| Origen | Táctica | Técnica |
+|---|---|---|
+| Etiqueta de Wazuh (visible en el detalle del evento) | Impact | **T1531** · Account Access Removal |
+| Criterio del analista | Credential Access | **T1110.001** · Brute Force: Password Guessing (sub-técnica de T1110, Brute Force) |
+
+Se conservan las dos. La etiqueta de Wazuh sirve para dar trazabilidad a la regla, pero T1531 habla de un adversario que **quita el acceso** a una cuenta. Lo que se observó fue otra cosa: **intentos repetidos de adivinar una contraseña**, que es lo que describe T1110.001. El bloqueo de la cuenta fue la consecuencia de la política del dominio, no una acción del atacante. Los identificadores y nombres se comprobaron en attack.mitre.org.
 
 ## Respuesta
 1. **Contención automática:** la política de bloqueo del dominio bloqueó la cuenta tras 5 intentos.

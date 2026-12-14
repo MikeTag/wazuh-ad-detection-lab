@@ -16,6 +16,7 @@ Laboratorio local que incorpora un SIEM (Wazuh) a un dominio de Active Directory
 | 3 | Panel de Wazuh y agentes en DC01 y PC01 | Recolección de registros de endpoints | ✅ | [Fase 3](docs/03-agentes.md) |
 | 4 | Provocar eventos de identidad y revisarlos en el panel | Uso básico de un SIEM y triage de alertas | 🔄 3 de 4 | [Fase 4](docs/04-deteccion-eventos.md) |
 | 5 | Un informe de incidente por evento, con técnica de ATT&CK | Documentación de incidentes | 🔄 3 de 4 | [`incidentes/`](incidentes/) |
+| 6 | Regla personalizada de Wazuh para cambios en `Admins. del dominio` | Ingeniería de detección básica | ✅ | [Fase 6](docs/06-regla-personalizada.md) |
 
 ## Índice
 - [Resumen del laboratorio](#resumen-del-laboratorio)
@@ -73,7 +74,8 @@ flowchart LR
 2. [Instalación de Wazuh](docs/02-instalacion-wazuh.md)
 3. [Agentes en DC01 y PC01](docs/03-agentes.md)
 4. [Detección de eventos de identidad](docs/04-deteccion-eventos.md)
-5. Informes de incidente *(pendiente)*
+5. Informes de incidente: ver [`incidentes/`](incidentes/)
+6. [Regla personalizada](docs/06-regla-personalizada.md)
 
 ## Resultados
 Los informes de incidente se guardan en [`incidentes/`](incidentes/):
@@ -81,6 +83,8 @@ Los informes de incidente se guardan en [`incidentes/`](incidentes/):
 - [INC-01 · Fallos de inicio de sesión y bloqueo de cuenta](incidentes/INC-01-fallos-de-inicio-de-sesion-y-bloqueo.md)
 - [INC-02 · Alta de una cuenta nueva en el dominio](incidentes/INC-02-alta-de-cuenta-nueva.md)
 - [INC-03 · Usuario agregado a un grupo privilegiado](incidentes/INC-03-usuario-agregado-a-grupo-privilegiado.md)
+
+- [Regla personalizada 100100](docs/06-regla-personalizada.md): sube a nivel 14 los cambios en `Admins. del dominio` hechos con la cuenta integrada.
 
 *(Se completa con el evento 4.)*
 
@@ -93,7 +97,7 @@ Los informes de incidente se guardan en [`incidentes/`](incidentes/):
 - Usa un solo servidor Wazuh con todos los componentes, sin alta disponibilidad.
 
 ## Próximos pasos
-- Escribir reglas personalizadas de Wazuh para los eventos del laboratorio.
+- Escribir una regla de correlación: cuenta creada y agregada a un grupo privilegiado en poco tiempo.
 - Ampliar el monitoreo de integridad de archivos a más carpetas.
 - Repetir el ejercicio con nuevos escenarios de identidad.
 

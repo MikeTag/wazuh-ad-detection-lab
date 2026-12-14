@@ -33,4 +33,4 @@ Provocar a propósito acciones sobre las identidades del dominio, comprobar qué
 - Añadir columnas (regla, nivel, evento, cuenta que actúa y cuenta afectada) permite leer el incidente en una sola vista, sin abrir cada evento.
 - Los eventos se leen **en cadena**: una cuenta nueva (INC-02) que pasa a `Admins. del dominio` (INC-03) cuenta una historia que cada alerta por separado no cuenta.
 - La misma regla puede cubrir una alta y una baja: lo que las distingue es el número del evento de Windows.
-- Wazuh etiqueta las reglas con técnicas de ATT&CK, pero esa etiqueta hay que revisarla: no siempre describe mejor lo que se ve.
+- Wazuh etiqueta las reglas con técnicas de ATT&CK, pero esa etiqueta hay que revisarla: no siempre describe mejor lo que se ve. En los informes se registran las dos: la etiqueta de la regla y la técnica que mejor describe la conducta.

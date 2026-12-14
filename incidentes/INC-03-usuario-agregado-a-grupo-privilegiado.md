@@ -60,7 +60,13 @@ Las dos alertas tienen como cuenta que actúa a `Administrador` y como grupo afe
 - **Severidad:** Wazuh asigna nivel 12, en la banda alta del panel (12 a 14). Aquí se valora como alta, porque cualquier cambio en este grupo lo es, aunque haya sido planificado. En producción se trataría como crítica si nadie lo hubiera pedido.
 
 ## Mapeo a MITRE ATT&CK
-La conducta se acerca a **T1098 (Account Manipulation)**, que cubre cambios en cuentas y permisos para mantener o ampliar el acceso, y, junto con el INC-02, a **T1136.002 (Create Account: Domain Account)**. La captura no muestra la etiqueta de ATT&CK de la regla, así que conviene verificar en attack.mitre.org que los identificadores son los correctos antes de citarlos.
+| Origen | Táctica | Técnica |
+|---|---|---|
+| Etiqueta de Wazuh (consultada en el panel) | Defense Evasion y Privilege Escalation | **T1484** · Domain or Tenant Policy Modification |
+| Criterio del analista | Persistence y Privilege Escalation | **T1098** · Account Manipulation |
+| En cadena con el [INC-02](INC-02-alta-de-cuenta-nueva.md) | Persistence | **T1136.002** · Create Account: Domain Account |
+
+Wazuh etiqueta la regla con T1484, que trata de modificar la **política** de un dominio (por ejemplo, objetos de directiva de grupo o relaciones de confianza). Agregar una cuenta a un grupo de administradores se describe mejor como T1098, que cubre los cambios en cuentas o en grupos de permisos para mantener o ampliar el acceso. Por eso la [regla personalizada](../docs/06-regla-personalizada.md) de este laboratorio usa T1098. La etiqueta de Wazuh se comprobó en el panel y no se incluye captura. Los identificadores y nombres se comprobaron en attack.mitre.org.
 
 ## Respuesta
 1. **Contención:** se quitó a `uprueba` del grupo con `Remove-ADGroupMember`.

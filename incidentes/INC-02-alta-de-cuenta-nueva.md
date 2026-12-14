@@ -55,7 +55,12 @@ En las cuatro alertas, la cuenta que ejecuta la acción es `Administrador` y la 
 - **Severidad:** Wazuh asigna nivel 8, dentro de la banda media del panel (7 a 11). Aquí se valora como baja, porque fue una acción planificada. En producción subiría si la hizo una cuenta inesperada, fuera de horario o si la cuenta se convierte en privilegiada.
 
 ## Mapeo a MITRE ATT&CK
-La acción corresponde a la técnica de persistencia **T1136.002 (Create Account: Domain Account)**. Esta captura no muestra la etiqueta de ATT&CK de la regla, así que conviene verificar en attack.mitre.org que el identificador y su nombre son los correctos antes de citarlos.
+| Origen | Táctica | Técnica |
+|---|---|---|
+| Etiqueta de Wazuh (consultada en el panel) | Persistence y Privilege Escalation | **T1098** · Account Manipulation |
+| Criterio del analista | Persistence | **T1136.002** · Create Account: Domain Account |
+
+La etiqueta de Wazuh, T1098, cubre las modificaciones de una cuenta, y encaja con los dos cambios de atributos (`4738`) de este caso. La **creación** de la cuenta se describe con más precisión como T1136.002: un adversario que crea una cuenta de dominio para mantener el acceso. Aquí la acción fue legítima y de laboratorio, pero es la conducta que este evento permite vigilar. La etiqueta de Wazuh se comprobó en el panel y no se incluye captura. Los identificadores y nombres se comprobaron en attack.mitre.org.
 
 ## Respuesta
 Al tratarse de una prueba, no se contiene. En un caso real: confirmar con el responsable que la cuenta estaba autorizada, deshabilitarla si no, y revisar qué hizo después de crearse.
